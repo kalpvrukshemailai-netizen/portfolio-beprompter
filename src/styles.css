@@ -4726,7 +4726,7 @@ a { color: inherit; }
 
 @media (max-width: 1024px) {
   .accent-social .project-stage.social-stage {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 18px;
   }
   .social-artwork {
@@ -4762,8 +4762,10 @@ a { color: inherit; }
     height: auto;
   }
   .social-selector-expanded {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     height: auto;
+    width: 100%;
+    max-width: 100%;
     padding: 20px 18px 24px;
   }
   .social-selector-phones {
@@ -4934,7 +4936,7 @@ a { color: inherit; }
   .accent-advait .project-stage.advait-stage,
   .accent-beprompter .project-stage.beprompter-stage,
   .accent-social .project-stage.social-stage {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 20px;
     min-height: 0;
     padding: 16px 0 28px;
@@ -5023,7 +5025,7 @@ a { color: inherit; }
 
   /* Single-column /work cards on ALL mobile screens (<= 767px) */
   .project-index-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 28px;
     padding: 24px 0 36px;
   }
@@ -5138,6 +5140,8 @@ a { color: inherit; }
     min-height: 0 !important;
     max-height: none !important;
     margin-inline: -10px;
+    width: auto !important;
+    max-width: none !important;
     padding: 8px !important;
     display: flex;
     flex-direction: column;
@@ -5287,6 +5291,8 @@ a { color: inherit; }
   /* Social Media Management hero & account phones on mobile */
   .social-artwork.social-hero-stage {
     margin-inline: -10px;
+    width: auto !important;
+    max-width: none !important;
     padding: 8px !important;
   }
   .social-accordion-strip {
@@ -5326,14 +5332,62 @@ a { color: inherit; }
   .social-selector-header .eyebrow {
     justify-content: flex-start;
   }
+  .social-selector-stage {
+    width: auto;
+    margin-inline: -10px;
+    padding: 8px;
+    gap: 8px;
+    border-radius: 10px;
+  }
+  .social-selector-option.is-active {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .social-selector-expanded {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    max-width: 100%;
+    padding: 16px 14px 18px;
+    gap: 18px;
+  }
+  .social-selector-copy,
+  .social-selector-highlight,
+  .social-selector-highlight > div {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+  .social-selector-copy {
+    width: 100%;
+  }
+  .social-brand-ctas {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    min-width: 0;
+    gap: 8px;
+  }
+  .social-ig-button,
+  .social-lightbox-btn {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    justify-content: space-between;
+  }
   .social-selector-phones {
     flex-direction: column;
     align-items: center;
-    gap: 22px;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    gap: 20px;
   }
   .social-selector-phones .gallery-device-figure,
   .social-selector-phones.is-single .gallery-device-figure {
-    width: min(304px, 84vw) !important;
+    width: 100% !important;
+    max-width: 280px !important;
+    min-width: 0 !important;
   }
 
   /* Interactive gallery & Lightbox mobile refinements — showcase larger image, trim chrome bloat */
@@ -5342,6 +5396,7 @@ a { color: inherit; }
   }
   .gallery-stage-wrap {
     margin-inline: -10px;
+    width: auto;
     padding: 6px 6px 8px;
     border-radius: 6px;
   }
@@ -5551,10 +5606,10 @@ a { color: inherit; }
     letter-spacing: -.045em;
   }
   .gallery-tabs {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .deck-navigation {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 8px;
   }
   .deck-navigation button {
