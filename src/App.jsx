@@ -49,10 +49,10 @@ function getSlug() {
   return match?.[1] || null;
 }
 
-function ProjectArtwork({ project, compact = false }) {
+function ProjectArtwork({ project, compact = false, priority = false }) {
   const HeroArtwork = project.ready ? ARTWORK_HERO[project.artwork] : null;
   if (HeroArtwork) {
-    return <HeroArtwork project={project} compact={compact} />;
+    return <HeroArtwork project={project} compact={compact} priority={priority} />;
   }
   return (
     <div className={`placeholder-art ${project.accent} ${compact ? 'compact' : ''}`}>
@@ -75,7 +75,7 @@ function Header({ active, onIndex }) {
       <span className="topbar-divider" />
       <span className="topbar-label">SELECTED WORK <span> / </span> DIGITAL EXPERIENCES</span>
       <div className="topbar-right">
-        <span className="topbar-counter">{active ? `${active.number} / ${TOTAL_COUNT}` : '2026 — PORTFOLIO'}</span>
+        <span className={`topbar-counter ${active ? 'is-project' : 'is-index'}`}>{active ? `${active.number} / ${TOTAL_COUNT}` : '2026 — PORTFOLIO'}</span>
         <button className="index-button" onClick={onIndex}><span className="index-icon">⌗</span> ALL PROJECTS</button>
       </div>
     </header>
@@ -95,8 +95,9 @@ function IndexView({ onOpen }) {
         <div className="intro-bottom"><p>A considered selection of digital experiences, platforms and ideas brought to life.</p><span>SCROLL TO EXPLORE ↓</span></div>
       </section>
       <section className="project-index-grid">
-        {projects.map((project) => {
+        {projects.map((project, idx) => {
           const prefix = CARD_PREFIX[project.slug];
+          const isPriority = idx < 2;
           if (prefix) {
             const cardModifier = `${prefix}-index-card`;
             const exploreModifier = `${prefix}-card-explore`;
@@ -113,7 +114,7 @@ function IndexView({ onOpen }) {
                 }}
               >
                 <div className="card-visual">
-                  <ProjectArtwork project={project} compact />
+                  <ProjectArtwork project={project} compact priority={isPriority} />
                   <span className="card-arrow">↗</span>
                 </div>
                 <div className="card-meta"><span>{project.number} / {TOTAL_COUNT}</span><span>{project.eyebrow}</span></div>
@@ -126,7 +127,7 @@ function IndexView({ onOpen }) {
           }
           return (
             <button key={project.slug} className={`project-index-card ${project.ready ? 'featured' : ''}`} onClick={() => onOpen(project.slug)}>
-              <div className="card-visual"><ProjectArtwork project={project} compact /><span className="card-arrow">↗</span></div>
+              <div className="card-visual"><ProjectArtwork project={project} compact priority={isPriority} /><span className="card-arrow">↗</span></div>
               <div className="card-meta"><span>{project.number} / {TOTAL_COUNT}</span><span>{project.eyebrow}</span></div>
               <div className="card-title-row"><h2>{project.name}</h2><span className="card-open">EXPLORE ↗</span></div>
             </button>
@@ -244,14 +245,28 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, [activeProject, currentIndex, isLightboxOpen, navigate]);
 
-  // Touch swipe for horizontal, presentation-like navigation.
+  // Touch swipe for horizontal, presentation-like navigation (guarding nested scroll containers & vertical scrolls).
   useEffect(() => {
     let startX = 0;
-    const start = e => { startX = e.touches[0].clientX; };
-    const end = e => {
-      if (!activeProject || isLightboxOpen) return;
-      const dx = e.changedTouches[0].clientX - startX;
-      if (Math.abs(dx) < 65) return;
+    let startY = 0;
+    let startScrollY = 0;
+    let ignoreSwipe = false;
+    const start = (e) => {
+      const touch = e.touches?.[0];
+      if (!touch) return;
+      startX = touch.clientX;
+      startY = touch.clientY;
+      startScrollY = window.scrollY;
+      ignoreSwipe = Boolean(e.target?.closest?.('[data-no-deck-swipe], .gallery-lightbox'));
+    };
+    const end = (e) => {
+      if (!activeProject || isLightboxOpen || ignoreSwipe) return;
+      if (Math.abs(window.scrollY - startScrollY) > 10) return;
+      const touch = e.changedTouches?.[0];
+      if (!touch) return;
+      const dx = touch.clientX - startX;
+      const dy = touch.clientY - startY;
+      if (Math.abs(dx) < 88 || Math.abs(dy) > Math.abs(dx) * 0.42) return;
       if (dx < 0) navigate(projects[(currentIndex + 1) % projects.length].slug);
       else navigate(projects[(currentIndex - 1 + projects.length) % projects.length].slug);
     };

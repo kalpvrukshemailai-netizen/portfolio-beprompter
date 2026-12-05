@@ -854,7 +854,7 @@ export function DeviceFrame({ src, alt, label, sublabel, aspectRatio, onInspect 
             <span className="island-cam" />
           </div>
           <div className="gallery-device-screen" style={{ aspectRatio }}>
-            <img src={src} alt={alt} />
+            <img src={src} alt={alt} loading="lazy" decoding="async" />
           </div>
           <div className="gallery-device-homebar" aria-hidden="true" />
         </div>
@@ -870,12 +870,15 @@ export function DeviceFrame({ src, alt, label, sublabel, aspectRatio, onInspect 
 
 export function LightboxModal({ slides, activeIndex, theme, mobileRatio, onClose, onPrev, onNext, onJump }) {
   const touchStartX = useRef(0);
+  const touchStartY = useRef(0);
   const closeButtonRef = useRef(null);
   const activeSlide = slides[activeIndex];
 
   useEffect(() => {
-    const previousOverflow = document.body.style.overflow;
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
     closeButtonRef.current?.focus();
 
     const handleKeyDown = (event) => {
@@ -896,18 +899,21 @@ export function LightboxModal({ slides, activeIndex, theme, mobileRatio, onClose
 
     window.addEventListener('keydown', handleKeyDown, true);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      document.body.style.overflow = previousBodyOverflow;
+      document.documentElement.style.overflow = previousHtmlOverflow;
       window.removeEventListener('keydown', handleKeyDown, true);
     };
   }, [onClose, onPrev, onNext]);
 
   const handleTouchStart = (event) => {
     touchStartX.current = event.touches[0].clientX;
+    touchStartY.current = event.touches[0].clientY;
   };
 
   const handleTouchEnd = (event) => {
     const dx = event.changedTouches[0].clientX - touchStartX.current;
-    if (Math.abs(dx) < 50) return;
+    const dy = event.changedTouches[0].clientY - touchStartY.current;
+    if (Math.abs(dx) < 50 || Math.abs(dy) > Math.abs(dx) * 0.65) return;
     if (dx < 0) onNext();
     else onPrev();
   };
@@ -975,11 +981,11 @@ export function LightboxModal({ slides, activeIndex, theme, mobileRatio, onClose
                   <span className="island-speaker" />
                   <span className="island-cam" />
                 </div>
-                <img src={activeSlide.src} alt={activeSlide.alt} style={{ aspectRatio: activeSlide.aspectRatio || mobileRatio }} />
+                <img src={activeSlide.src} alt={activeSlide.alt} style={{ aspectRatio: activeSlide.aspectRatio || mobileRatio }} decoding="async" />
                 <div className="gallery-device-homebar" aria-hidden="true" />
               </div>
             ) : (
-              <img src={activeSlide.src} alt={activeSlide.alt} />
+              <img src={activeSlide.src} alt={activeSlide.alt} decoding="async" />
             )}
           </div>
 
@@ -1129,7 +1135,7 @@ export function InteractiveGallery({
                   <span className="gallery-expand-pill">EXPAND FULLSCREEN ⤢</span>
                 </div>
                 <div className="gallery-preview-media" style={{ aspectRatio: selectedView.aspectRatio || config.desktopRatio }}>
-                  <img src={selectedView.src} alt={selectedView.alt} />
+                  <img src={selectedView.src} alt={selectedView.alt} loading="lazy" decoding="async" />
                 </div>
               </button>
             ) : (

@@ -6,6 +6,7 @@ export function ImageGallery({ accounts = [], onSelectAccount }) {
   return (
     <div
       className="social-accordion-strip"
+      data-no-deck-swipe="true"
       role="group"
       aria-label="Four managed Instagram accounts interactive gallery"
       onMouseLeave={() => setHoveredId(null)}
@@ -27,6 +28,7 @@ export function ImageGallery({ accounts = [], onSelectAccount }) {
               src={acc.gridThumbnail}
               alt={`${acc.name} Instagram content grid`}
               className="social-accordion-img"
+              decoding="async"
             />
             <div className="social-accordion-scrim" aria-hidden="true" />
             <div className="social-accordion-bottom">

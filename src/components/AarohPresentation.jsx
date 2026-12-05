@@ -1,7 +1,7 @@
 import React, { useCallback, useRef, useState } from 'react';
 import { InteractiveGallery } from './InteractiveGallery.jsx';
 
-export function AarohHeroArtwork({ project, compact = false, onOpenLightbox, onSelectView }) {
+export function AarohHeroArtwork({ project, compact = false, priority = false, onOpenLightbox, onSelectView }) {
   const stageRef = useRef(null);
   const [pointer, setPointer] = useState({ x: 0, y: 0 });
 
@@ -31,18 +31,24 @@ export function AarohHeroArtwork({ project, compact = false, onOpenLightbox, onS
           <img
             src={homeDesktop.src}
             alt="AAROH homepage — They grow every day. Make every inch count."
+            loading={priority ? 'eager' : 'lazy'}
+            decoding="async"
           />
         </div>
         <div className="aaroh-product-shot">
           <img
             src={productDesktop.src}
             alt="Aaroh One ultrasonic height device product page"
+            loading={priority ? 'eager' : 'lazy'}
+            decoding="async"
           />
         </div>
         <div className="aaroh-explorer-shot">
           <img
             src={explorerDesktop.src}
             alt="Aaroh One interactive hardware explorer"
+            loading={priority ? 'eager' : 'lazy'}
+            decoding="async"
           />
         </div>
         <div className="aaroh-stamp">
@@ -81,35 +87,40 @@ export function AarohHeroArtwork({ project, compact = false, onOpenLightbox, onS
         <img
           src={homeDesktop.src}
           alt="AAROH desktop homepage featuring They grow every day"
+          decoding="async"
         />
         <span className="aaroh-shot-tag">01 · HOMEPAGE — INSPECT FULLSCREEN ⤢</span>
       </button>
 
-      <button
-        type="button"
-        className="aaroh-product-shot aaroh-hero-interactive"
-        onClick={() => onSelectView?.('product')}
-        aria-label="Jump to Product Overview in gallery"
-      >
-        <img
-          src={productDesktop.src}
-          alt="Aaroh One product overview page"
-        />
-        <span className="aaroh-shot-tag">02 · PRODUCT OVERVIEW</span>
-      </button>
+      <div className="hero-secondary-rail" data-no-deck-swipe="true">
+        <button
+          type="button"
+          className="aaroh-product-shot aaroh-hero-interactive"
+          onClick={() => onSelectView?.('product')}
+          aria-label="Jump to Product Overview in gallery"
+        >
+          <img
+            src={productDesktop.src}
+            alt="Aaroh One product overview page"
+            decoding="async"
+          />
+          <span className="aaroh-shot-tag">02 · PRODUCT OVERVIEW</span>
+        </button>
 
-      <button
-        type="button"
-        className="aaroh-explorer-shot aaroh-hero-interactive"
-        onClick={() => onSelectView?.('explorer')}
-        aria-label="Jump to Hardware Explorer in gallery"
-      >
-        <img
-          src={explorerDesktop.src}
-          alt="Aaroh One interactive hardware explorer"
-        />
-        <span className="aaroh-shot-tag">03 · HARDWARE EXPLORER</span>
-      </button>
+        <button
+          type="button"
+          className="aaroh-explorer-shot aaroh-hero-interactive"
+          onClick={() => onSelectView?.('explorer')}
+          aria-label="Jump to Hardware Explorer in gallery"
+        >
+          <img
+            src={explorerDesktop.src}
+            alt="Aaroh One interactive hardware explorer"
+            decoding="async"
+          />
+          <span className="aaroh-shot-tag">03 · HARDWARE EXPLORER</span>
+        </button>
+      </div>
 
       <div className="aaroh-stamp">
         <span>0.1 CM</span>

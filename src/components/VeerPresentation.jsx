@@ -1,7 +1,7 @@
 import React, { useCallback, useRef, useState } from 'react';
 import { InteractiveGallery } from './InteractiveGallery.jsx';
 
-export function VeerHeroArtwork({ project, compact = false, onOpenLightbox, onSelectView }) {
+export function VeerHeroArtwork({ project, compact = false, priority = false, onOpenLightbox, onSelectView }) {
   const stageRef = useRef(null);
   const [pointer, setPointer] = useState({ x: 0, y: 0 });
 
@@ -26,13 +26,13 @@ export function VeerHeroArtwork({ project, compact = false, onOpenLightbox, onSe
         <div className="gold-orbit orbit-two" aria-hidden="true" />
         <div className="veer-hero-shot">
           <div className="veer-frame-chrome" aria-hidden="true"><i /><i /><i /></div>
-          <img src={homeDesktop.src} alt="VEER ELEGANCE website homepage" />
+          <img src={homeDesktop.src} alt="VEER ELEGANCE website homepage" loading={priority ? 'eager' : 'lazy'} decoding="async" />
         </div>
         <div className="veer-side-shot collection">
-          <img src={collectionsDesktop.src} alt="VEER ELEGANCE collections page" />
+          <img src={collectionsDesktop.src} alt="VEER ELEGANCE collections page" loading={priority ? 'eager' : 'lazy'} decoding="async" />
         </div>
         <div className="veer-side-shot product">
-          <img src={productDesktop.src} alt="VEER ELEGANCE product detail page" />
+          <img src={productDesktop.src} alt="VEER ELEGANCE product detail page" loading={priority ? 'eager' : 'lazy'} decoding="async" />
         </div>
         <div className="veer-stamp">
           <span>ANTI-TARNISH</span>
@@ -65,29 +65,31 @@ export function VeerHeroArtwork({ project, compact = false, onOpenLightbox, onSe
           <i /><i /><i />
           <span>veerelegance.com</span>
         </div>
-        <img src={homeDesktop.src} alt="VEER ELEGANCE website homepage" />
+        <img src={homeDesktop.src} alt="VEER ELEGANCE website homepage" decoding="async" />
         <span className="veer-shot-tag">01 · HOMEPAGE — INSPECT FULLSCREEN ⤢</span>
       </button>
 
-      <button
-        type="button"
-        className="veer-side-shot collection veer-hero-interactive"
-        onClick={() => onSelectView?.('collections')}
-        aria-label="Jump to Collections view in gallery"
-      >
-        <img src={collectionsDesktop.src} alt="VEER ELEGANCE collections page" />
-        <span className="veer-shot-tag">02 · COLLECTIONS</span>
-      </button>
+      <div className="hero-secondary-rail" data-no-deck-swipe="true">
+        <button
+          type="button"
+          className="veer-side-shot collection veer-hero-interactive"
+          onClick={() => onSelectView?.('collections')}
+          aria-label="Jump to Collections view in gallery"
+        >
+          <img src={collectionsDesktop.src} alt="VEER ELEGANCE collections page" decoding="async" />
+          <span className="veer-shot-tag">02 · COLLECTIONS</span>
+        </button>
 
-      <button
-        type="button"
-        className="veer-side-shot product veer-hero-interactive"
-        onClick={() => onSelectView?.('product')}
-        aria-label="Jump to Product Detail view in gallery"
-      >
-        <img src={productDesktop.src} alt="VEER ELEGANCE product detail page" />
-        <span className="veer-shot-tag">03 · PRODUCT DETAIL</span>
-      </button>
+        <button
+          type="button"
+          className="veer-side-shot product veer-hero-interactive"
+          onClick={() => onSelectView?.('product')}
+          aria-label="Jump to Product Detail view in gallery"
+        >
+          <img src={productDesktop.src} alt="VEER ELEGANCE product detail page" decoding="async" />
+          <span className="veer-shot-tag">03 · PRODUCT DETAIL</span>
+        </button>
+      </div>
 
       <div className="veer-stamp">
         <span>ANTI-TARNISH</span>

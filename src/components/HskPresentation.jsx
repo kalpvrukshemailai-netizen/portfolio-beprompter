@@ -1,7 +1,7 @@
 import React, { useCallback, useRef, useState } from 'react';
 import { InteractiveGallery } from './InteractiveGallery.jsx';
 
-export function HskHeroArtwork({ project, compact = false, onOpenLightbox, onSelectView }) {
+export function HskHeroArtwork({ project, compact = false, priority = false, onOpenLightbox, onSelectView }) {
   const stageRef = useRef(null);
   const [pointer, setPointer] = useState({ x: 0, y: 0 });
 
@@ -31,18 +31,24 @@ export function HskHeroArtwork({ project, compact = false, onOpenLightbox, onSel
           <img
             src={homeDesktop.src}
             alt="HSK Builder Group homepage — restrained architecture, four bespoke residences"
+            loading={priority ? 'eager' : 'lazy'}
+            decoding="async"
           />
         </div>
         <div className="hsk-matrix-shot">
           <img
             src={matrixDesktop.src}
             alt="HSK Builders property comparison matrix"
+            loading={priority ? 'eager' : 'lazy'}
+            decoding="async"
           />
         </div>
         <div className="hsk-consult-shot">
           <img
             src={consultationDesktop.src}
             alt="HSK Builders private project consultation"
+            loading={priority ? 'eager' : 'lazy'}
+            decoding="async"
           />
         </div>
         <div className="hsk-stamp">
@@ -82,35 +88,40 @@ export function HskHeroArtwork({ project, compact = false, onOpenLightbox, onSel
         <img
           src={homeDesktop.src}
           alt="HSK Builder Group desktop homepage featuring restrained architecture"
+          decoding="async"
         />
         <span className="hsk-shot-tag">01 · HOMEPAGE — INSPECT FULLSCREEN ⤢</span>
       </button>
 
-      <button
-        type="button"
-        className="hsk-matrix-shot hsk-hero-interactive"
-        onClick={() => onSelectView?.('matrix')}
-        aria-label="Jump to Comparison Matrix in gallery"
-      >
-        <img
-          src={matrixDesktop.src}
-          alt="HSK Builders property comparison matrix"
-        />
-        <span className="hsk-shot-tag">02 · COMPARISON MATRIX</span>
-      </button>
+      <div className="hero-secondary-rail" data-no-deck-swipe="true">
+        <button
+          type="button"
+          className="hsk-matrix-shot hsk-hero-interactive"
+          onClick={() => onSelectView?.('matrix')}
+          aria-label="Jump to Comparison Matrix in gallery"
+        >
+          <img
+            src={matrixDesktop.src}
+            alt="HSK Builders property comparison matrix"
+            decoding="async"
+          />
+          <span className="hsk-shot-tag">02 · COMPARISON MATRIX</span>
+        </button>
 
-      <button
-        type="button"
-        className="hsk-consult-shot hsk-hero-interactive"
-        onClick={() => onSelectView?.('consultation')}
-        aria-label="Jump to Consultation view in gallery"
-      >
-        <img
-          src={consultationDesktop.src}
-          alt="HSK Builders private project consultation"
-        />
-        <span className="hsk-shot-tag">03 · CONSULTATION</span>
-      </button>
+        <button
+          type="button"
+          className="hsk-consult-shot hsk-hero-interactive"
+          onClick={() => onSelectView?.('consultation')}
+          aria-label="Jump to Consultation view in gallery"
+        >
+          <img
+            src={consultationDesktop.src}
+            alt="HSK Builders private project consultation"
+            decoding="async"
+          />
+          <span className="hsk-shot-tag">03 · CONSULTATION</span>
+        </button>
+      </div>
 
       <div className="hsk-stamp">
         <span>HSK-AMD-01</span>

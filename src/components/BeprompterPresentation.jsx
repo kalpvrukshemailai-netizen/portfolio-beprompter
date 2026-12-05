@@ -1,7 +1,7 @@
 import React, { useCallback, useRef, useState } from 'react';
 import { InteractiveGallery } from './InteractiveGallery.jsx';
 
-export function BeprompterHeroArtwork({ project, compact = false, onOpenLightbox, onSelectView }) {
+export function BeprompterHeroArtwork({ project, compact = false, priority = false, onOpenLightbox, onSelectView }) {
   const stageRef = useRef(null);
   const [pointer, setPointer] = useState({ x: 0, y: 0 });
 
@@ -36,18 +36,24 @@ export function BeprompterHeroArtwork({ project, compact = false, onOpenLightbox
           <img
             src={feedDesktop.src}
             alt="BEPROMPTER AI creator feed and prompt discovery"
+            loading={priority ? 'eager' : 'lazy'}
+            decoding="async"
           />
         </div>
         <div className="beprompter-assistant-shot">
           <img
             src={assistantDesktop.src}
             alt="BEPROMPTER AI Fusion assistant workspace"
+            loading={priority ? 'eager' : 'lazy'}
+            decoding="async"
           />
         </div>
         <div className="beprompter-studio-shot">
           <img
             src={studioDesktop.src}
             alt="BEPROMPTER AI Studio Project Brain"
+            loading={priority ? 'eager' : 'lazy'}
+            decoding="async"
           />
         </div>
         <div className="beprompter-stamp">
@@ -92,35 +98,40 @@ export function BeprompterHeroArtwork({ project, compact = false, onOpenLightbox
         <img
           src={feedDesktop.src}
           alt="BEPROMPTER AI desktop creator feed"
+          decoding="async"
         />
         <span className="beprompter-shot-tag">01 · CREATOR FEED — INSPECT FULLSCREEN ⤢</span>
       </button>
 
-      <button
-        type="button"
-        className="beprompter-assistant-shot beprompter-hero-interactive"
-        onClick={() => onSelectView?.('assistant')}
-        aria-label="Jump to AI Assistant view in gallery"
-      >
-        <img
-          src={assistantDesktop.src}
-          alt="BEPROMPTER AI Fusion assistant workspace"
-        />
-        <span className="beprompter-shot-tag">02 · AI ASSISTANT</span>
-      </button>
+      <div className="hero-secondary-rail" data-no-deck-swipe="true">
+        <button
+          type="button"
+          className="beprompter-assistant-shot beprompter-hero-interactive"
+          onClick={() => onSelectView?.('assistant')}
+          aria-label="Jump to AI Assistant view in gallery"
+        >
+          <img
+            src={assistantDesktop.src}
+            alt="BEPROMPTER AI Fusion assistant workspace"
+            decoding="async"
+          />
+          <span className="beprompter-shot-tag">02 · AI ASSISTANT</span>
+        </button>
 
-      <button
-        type="button"
-        className="beprompter-studio-shot beprompter-hero-interactive"
-        onClick={() => onSelectView?.('studio')}
-        aria-label="Jump to Project Brain view in gallery"
-      >
-        <img
-          src={studioDesktop.src}
-          alt="BEPROMPTER AI Studio Project Brain"
-        />
-        <span className="beprompter-shot-tag">03 · PROJECT BRAIN</span>
-      </button>
+        <button
+          type="button"
+          className="beprompter-studio-shot beprompter-hero-interactive"
+          onClick={() => onSelectView?.('studio')}
+          aria-label="Jump to Project Brain view in gallery"
+        >
+          <img
+            src={studioDesktop.src}
+            alt="BEPROMPTER AI Studio Project Brain"
+            decoding="async"
+          />
+          <span className="beprompter-shot-tag">03 · PROJECT BRAIN</span>
+        </button>
+      </div>
 
       <div className="beprompter-stamp">
         <span>BE-AI</span>

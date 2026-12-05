@@ -1,7 +1,7 @@
 import React, { useCallback, useRef, useState } from 'react';
 import { InteractiveGallery } from './InteractiveGallery.jsx';
 
-export function AdvaitHeroArtwork({ project, compact = false, onOpenLightbox, onSelectView }) {
+export function AdvaitHeroArtwork({ project, compact = false, priority = false, onOpenLightbox, onSelectView }) {
   const stageRef = useRef(null);
   const [pointer, setPointer] = useState({ x: 0, y: 0 });
 
@@ -36,18 +36,24 @@ export function AdvaitHeroArtwork({ project, compact = false, onOpenLightbox, on
           <img
             src={homeDesktop.src}
             alt="Advait Clinic homepage — personalized Ayurvedic and holistic treatments"
+            loading={priority ? 'eager' : 'lazy'}
+            decoding="async"
           />
         </div>
         <div className="advait-treatments-shot">
           <img
             src={treatmentsDesktop.src}
             alt="Advait Clinic comprehensive natural healing treatments grid"
+            loading={priority ? 'eager' : 'lazy'}
+            decoding="async"
           />
         </div>
         <div className="advait-booking-shot">
           <img
             src={bookingDesktop.src}
             alt="Advait Clinic consultation booking form"
+            loading={priority ? 'eager' : 'lazy'}
+            decoding="async"
           />
         </div>
         <div className="advait-stamp">
@@ -92,35 +98,40 @@ export function AdvaitHeroArtwork({ project, compact = false, onOpenLightbox, on
         <img
           src={homeDesktop.src}
           alt="Advait Clinic desktop homepage featuring Ayurvedic holistic care"
+          decoding="async"
         />
         <span className="advait-shot-tag">01 · HOMEPAGE — INSPECT FULLSCREEN ⤢</span>
       </button>
 
-      <button
-        type="button"
-        className="advait-treatments-shot advait-hero-interactive"
-        onClick={() => onSelectView?.('treatments')}
-        aria-label="Jump to Treatments view in gallery"
-      >
-        <img
-          src={treatmentsDesktop.src}
-          alt="Advait Clinic natural healing treatments directory"
-        />
-        <span className="advait-shot-tag">02 · TREATMENTS</span>
-      </button>
+      <div className="hero-secondary-rail" data-no-deck-swipe="true">
+        <button
+          type="button"
+          className="advait-treatments-shot advait-hero-interactive"
+          onClick={() => onSelectView?.('treatments')}
+          aria-label="Jump to Treatments view in gallery"
+        >
+          <img
+            src={treatmentsDesktop.src}
+            alt="Advait Clinic natural healing treatments directory"
+            decoding="async"
+          />
+          <span className="advait-shot-tag">02 · TREATMENTS</span>
+        </button>
 
-      <button
-        type="button"
-        className="advait-booking-shot advait-hero-interactive"
-        onClick={() => onSelectView?.('consultation')}
-        aria-label="Jump to Consultation Booking view in gallery"
-      >
-        <img
-          src={bookingDesktop.src}
-          alt="Advait Clinic consultation booking portal"
-        />
-        <span className="advait-shot-tag">03 · CONSULTATION</span>
-      </button>
+        <button
+          type="button"
+          className="advait-booking-shot advait-hero-interactive"
+          onClick={() => onSelectView?.('consultation')}
+          aria-label="Jump to Consultation Booking view in gallery"
+        >
+          <img
+            src={bookingDesktop.src}
+            alt="Advait Clinic consultation booking portal"
+            decoding="async"
+          />
+          <span className="advait-shot-tag">03 · CONSULTATION</span>
+        </button>
+      </div>
 
       <div className="advait-stamp">
         <span>100% NATURAL</span>

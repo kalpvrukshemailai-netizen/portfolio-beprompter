@@ -1,7 +1,7 @@
 import React, { useCallback, useRef, useState } from 'react';
 import { InteractiveGallery } from './InteractiveGallery.jsx';
 
-export function UpAwayHeroArtwork({ project, compact = false, onOpenLightbox, onSelectView }) {
+export function UpAwayHeroArtwork({ project, compact = false, priority = false, onOpenLightbox, onSelectView }) {
   const stageRef = useRef(null);
   const [pointer, setPointer] = useState({ x: 0, y: 0 });
 
@@ -35,18 +35,24 @@ export function UpAwayHeroArtwork({ project, compact = false, onOpenLightbox, on
           <img
             src={homeDesktop.src}
             alt="UP& AWAY flagship homepage — Big feelings. Better balloons."
+            loading={priority ? 'eager' : 'lazy'}
+            decoding="async"
           />
         </div>
         <div className="upaway-shop-shot">
           <img
             src={shopDesktop.src}
             alt="UP& AWAY Shop balloons catalog"
+            loading={priority ? 'eager' : 'lazy'}
+            decoding="async"
           />
         </div>
         <div className="upaway-product-shot">
           <img
             src={productDesktop.src}
             alt="UP& AWAY Midnight Chrome Series product detail"
+            loading={priority ? 'eager' : 'lazy'}
+            decoding="async"
           />
         </div>
         <div className="upaway-stamp">
@@ -91,35 +97,40 @@ export function UpAwayHeroArtwork({ project, compact = false, onOpenLightbox, on
         <img
           src={homeDesktop.src}
           alt="UP& AWAY desktop homepage featuring Big feelings. Better balloons."
+          decoding="async"
         />
         <span className="upaway-shot-tag">01 · HOMEPAGE — INSPECT FULLSCREEN ⤢</span>
       </button>
 
-      <button
-        type="button"
-        className="upaway-shop-shot upaway-hero-interactive"
-        onClick={() => onSelectView?.('shop')}
-        aria-label="Jump to Shop view in gallery"
-      >
-        <img
-          src={shopDesktop.src}
-          alt="UP& AWAY Shop balloons catalog view"
-        />
-        <span className="upaway-shot-tag">02 · SHOP</span>
-      </button>
+      <div className="hero-secondary-rail" data-no-deck-swipe="true">
+        <button
+          type="button"
+          className="upaway-shop-shot upaway-hero-interactive"
+          onClick={() => onSelectView?.('shop')}
+          aria-label="Jump to Shop view in gallery"
+        >
+          <img
+            src={shopDesktop.src}
+            alt="UP& AWAY Shop balloons catalog view"
+            decoding="async"
+          />
+          <span className="upaway-shot-tag">02 · SHOP</span>
+        </button>
 
-      <button
-        type="button"
-        className="upaway-product-shot upaway-hero-interactive"
-        onClick={() => onSelectView?.('product')}
-        aria-label="Jump to Product Detail view in gallery"
-      >
-        <img
-          src={productDesktop.src}
-          alt="UP& AWAY Midnight Chrome Series product view"
-        />
-        <span className="upaway-shot-tag">03 · PRODUCT DETAIL</span>
-      </button>
+        <button
+          type="button"
+          className="upaway-product-shot upaway-hero-interactive"
+          onClick={() => onSelectView?.('product')}
+          aria-label="Jump to Product Detail view in gallery"
+        >
+          <img
+            src={productDesktop.src}
+            alt="UP& AWAY Midnight Chrome Series product view"
+            decoding="async"
+          />
+          <span className="upaway-shot-tag">03 · PRODUCT DETAIL</span>
+        </button>
+      </div>
 
       <div className="upaway-stamp">
         <span>PLAYFUL</span>

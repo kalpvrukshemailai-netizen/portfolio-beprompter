@@ -35,12 +35,13 @@ function BrandSelectorIcon({ id }) {
   );
 }
 
-export function SocialMediaHeroArtwork({ project, compact = false, onSelectAccount }) {
+export function SocialMediaHeroArtwork({ project, compact = false, priority = false, onSelectAccount }) {
   const accounts = project.accounts || [];
 
   if (compact) {
     return (
       <div className="social-artwork compact">
+        <div className="social-stage-gridlines" aria-hidden="true" />
         <div className="social-compact-grid">
           {accounts.map((acc) => (
             <div key={acc.id} className={`social-mini-card ${acc.themeClass}`}>
@@ -49,7 +50,7 @@ export function SocialMediaHeroArtwork({ project, compact = false, onSelectAccou
                 <span className="social-mini-handle">{acc.handle}</span>
               </div>
               <div className="social-mini-thumb">
-                <img src={acc.gridThumbnail} alt={`${acc.name} Instagram content grid`} />
+                <img src={acc.gridThumbnail} alt={`${acc.name} Instagram content grid`} loading={priority ? 'eager' : 'lazy'} decoding="async" />
               </div>
               <div className="social-mini-title">{acc.name}</div>
             </div>
@@ -182,6 +183,8 @@ export function SocialMediaPresentation({ project, onLightboxChange, renderHeroL
                   alt=""
                   aria-hidden="true"
                   className="social-selector-bg"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <div className="social-selector-overlay" aria-hidden="true" />
 
@@ -234,7 +237,7 @@ export function SocialMediaPresentation({ project, onLightboxChange, renderHeroL
                       </div>
                     </div>
 
-                    <div className={`social-selector-phones ${acc.captures.length === 1 ? 'is-single' : ''}`}>
+                    <div className={`social-selector-phones ${acc.captures.length === 1 ? 'is-single' : ''}`} data-no-deck-swipe="true">
                       {acc.captures.map((cap) => (
                         <DeviceFrame
                           key={cap.id}

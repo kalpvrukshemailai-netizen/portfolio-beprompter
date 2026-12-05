@@ -1,7 +1,7 @@
 import React, { useCallback, useRef, useState } from 'react';
 import { InteractiveGallery } from './InteractiveGallery.jsx';
 
-export function KvatamHeroArtwork({ project, compact = false, onSelectView }) {
+export function KvatamHeroArtwork({ project, compact = false, priority = false, onSelectView }) {
   const stageRef = useRef(null);
   const [pointer, setPointer] = useState({ x: 0, y: 0 });
 
@@ -31,18 +31,24 @@ export function KvatamHeroArtwork({ project, compact = false, onSelectView }) {
           <img
             src={homeDesktop.src}
             alt="Kvatam & Co rough and polished diamond trading homepage"
+            loading={priority ? 'eager' : 'lazy'}
+            decoding="async"
           />
         </div>
         <div className="kvatam-detail-shot">
           <img
             src={showroomDesktop.src}
             alt="Kvatam & Co diamond specification and showroom detail"
+            loading={priority ? 'eager' : 'lazy'}
+            decoding="async"
           />
         </div>
         <div className="kvatam-founder-shot">
           <img
             src={foundersDesktop.src}
             alt="Kvatam & Co founders section"
+            loading={priority ? 'eager' : 'lazy'}
+            decoding="async"
           />
         </div>
         <div className="kvatam-stamp">
@@ -81,35 +87,40 @@ export function KvatamHeroArtwork({ project, compact = false, onSelectView }) {
         <img
           src={homeDesktop.src}
           alt="Kvatam & Co desktop homepage featuring Rough & Polished Diamonds"
+          decoding="async"
         />
         <span className="kvatam-shot-tag">01 · HOMEPAGE</span>
       </button>
 
-      <button
-        type="button"
-        className="kvatam-detail-shot kvatam-hero-interactive"
-        onClick={() => onSelectView?.('showroom')}
-        aria-label="Inspect Diamond Showroom in gallery"
-      >
-        <img
-          src={showroomDesktop.src}
-          alt="Kvatam & Co in-showroom diamond inspection detail"
-        />
-        <span className="kvatam-shot-tag">02 · SHOWROOM</span>
-      </button>
+      <div className="hero-secondary-rail" data-no-deck-swipe="true">
+        <button
+          type="button"
+          className="kvatam-detail-shot kvatam-hero-interactive"
+          onClick={() => onSelectView?.('showroom')}
+          aria-label="Inspect Diamond Showroom in gallery"
+        >
+          <img
+            src={showroomDesktop.src}
+            alt="Kvatam & Co in-showroom diamond inspection detail"
+            decoding="async"
+          />
+          <span className="kvatam-shot-tag">02 · SHOWROOM</span>
+        </button>
 
-      <button
-        type="button"
-        className="kvatam-founder-shot kvatam-hero-interactive"
-        onClick={() => onSelectView?.('founders')}
-        aria-label="Inspect Founders view in gallery"
-      >
-        <img
-          src={foundersDesktop.src}
-          alt="Kvatam & Co founders overview"
-        />
-        <span className="kvatam-shot-tag">03 · FOUNDERS</span>
-      </button>
+        <button
+          type="button"
+          className="kvatam-founder-shot kvatam-hero-interactive"
+          onClick={() => onSelectView?.('founders')}
+          aria-label="Inspect Founders view in gallery"
+        >
+          <img
+            src={foundersDesktop.src}
+            alt="Kvatam & Co founders overview"
+            decoding="async"
+          />
+          <span className="kvatam-shot-tag">03 · FOUNDERS</span>
+        </button>
+      </div>
 
       <div className="kvatam-stamp">
         <span>ROUGH</span>
